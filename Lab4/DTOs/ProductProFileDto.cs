@@ -1,19 +1,19 @@
 namespace Lab4.DTOs;
 
-public record OrderProfileDto(
+public record ProductProFileDto(
     Guid Id,
-    string Title,
-    string Author,
-    string ISBN,
+    string Name,
+    string Brand,
+    string SKU,
     string CategoryDisplayName,
     decimal Price,
     string FormattedPrice,
-    DateTime PublishedDate,
+    DateTime ReleaseDate,
     DateTime CreatedAt,
-    string? CoverImageUrl,
+    string ImageUrl,
     bool IsAvailable,
     int StockQuantity,
-    string PublishedAge,
-    string AuthorInitials,
+    string ProductAge,
+    string BrandInitials,
     string AvailabilityStatus
 );
