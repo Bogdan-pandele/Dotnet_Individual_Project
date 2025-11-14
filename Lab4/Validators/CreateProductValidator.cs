@@ -6,7 +6,6 @@ namespace Lab4.Validators;
 public class CreateProductValidator : AbstractValidator<CreateProductProfileRequest>
 {
     
-    private readonly ILogger<CreateProductValidator> _logger;
     public CreateProductValidator()
     {
         RuleFor(x => x.Name).NotEmpty().WithMessage("Name cannot be empty")

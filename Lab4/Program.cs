@@ -1,5 +1,8 @@
 using FluentValidation;
+using FluentValidation.AspNetCore;
+using Lab4.Features;
 using Lab4.Features.Products;
+using Lab4.Mappings;
 using Lab4.Persistence;
 using Lab4.Validators;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +16,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddDbContext<ProductManagementContext>(options =>
     options.UseSqlite("Data Source=productmanagement.db"));
 
+builder.Services.AddAutoMapper( cfg => cfg.AddProfile<AdvancedProductMappingProfile>(),typeof(AdvancedProductMappingProfile));
+
+
 builder.Services.AddScoped<CreateProductHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
+builder.Services.AddFluentValidationAutoValidation();
 
 builder.Services.AddSwaggerGen(c =>
 {
@@ -33,6 +40,7 @@ builder.Services.AddSwaggerGen(c =>
             
         });
 });
+
 
 var app = builder.Build();
 
@@ -59,5 +67,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.MapPost("/products", async (CreateProductProfileRequest request, CreateProductHandler handler) =>
+    await handler.Handle(request));
 
 app.Run();

@@ -8,6 +8,8 @@ public record CreateProductProfileRequest
     ProductCategory Category,
     decimal Price,
     DateTime ReleaseDate,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt,
     string? ImageUrl,
     int StockQuantity = 1
 );
