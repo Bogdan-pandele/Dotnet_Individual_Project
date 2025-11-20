@@ -16,11 +16,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddDbContext<ProductManagementContext>(options =>
     options.UseSqlite("Data Source=productmanagement.db"));
 
-builder.Services.AddAutoMapper( cfg => cfg.AddProfile<AdvancedProductMappingProfile>(),typeof(AdvancedProductMappingProfile));
 
+builder.Services.AddAutoMapper( cfg => cfg.AddProfile<AdvancedProductMappingProfile>(),typeof(AdvancedProductMappingProfile));
+builder.Services.AddScoped<IValidator<CreateProductProfileRequest>, CreateProductProfileValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateProductProfileValidator>();
 
 builder.Services.AddScoped<CreateProductHandler>();
-builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
 builder.Services.AddFluentValidationAutoValidation();
 
 builder.Services.AddSwaggerGen(c =>
@@ -69,6 +70,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapPost("/products", async (CreateProductProfileRequest request, CreateProductHandler handler) =>
-    await handler.Handle(request));
+    await handler.Handle(request)).WithName("CreateProduct").WithTags("Products").WithSummary("Creates a new product profile");
 
 app.Run();

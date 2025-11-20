@@ -11,7 +11,7 @@ public class CategoryDisplayResolver : IValueResolver<Product, ProductProFileDto
     {
         return source.Category switch
         {
-            ProductCategory.Eletronics => "Electronics & Technology",
+            ProductCategory.Electronics => "Electronics & Technology",
             ProductCategory.Clothing => "Clothing & Fashion",
             ProductCategory.Books => "Books & Media",
             ProductCategory.Home => "Home & Garden",

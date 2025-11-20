@@ -1,3 +1,5 @@
+using Lab4.ValidationAttributes;
+
 namespace Lab4.Features;
 
 public record CreateProductProfileRequest
